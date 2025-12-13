@@ -1,20 +1,28 @@
-from src.power import power_function
-from src.constants import SAMPLE_CONSTANT
-
+from library import *
 
 def main() -> None:
     """
     Обязательнная составляющая программ, которые сдаются. Является точкой входа в приложение
     :return: Данная функция ничего не возвращает
     """
+    index_dict = IndexDict()
 
-    target, degree = map(int, input("Введите два числа разделенные пробелом: ").split(" "))
+    books_to_add = [
+            Book("Мастер и Маргарита", "Михаил Булгаков", 1967, "роман", "978-5-389-07435-4"),
+            Book("Собачье сердце", "Михаил Булгаков", 1925, "повесть", "978-5-17-149730-5"),
+            Book("Преступление и наказание", "Фёдор Достоевский", 1866, "роман", "978-5-04-116640-1"),
+            Book("Идиот", "Фёдор Достоевский", 1869, "роман", "978-5-04-116641-8"),
+            Book("Евгений Онегин", "Александр Пушкин", 1833, "поэма", "978-5-17-149737-4"),
+            Book("Война и мир", "Лев Толстой", 1869, "роман", "978-5-699-96045-2"),
+            Book("Анна Каренина", "Лев Толстой", 1877, "роман", "978-5-04-118890-8")
+        ]
+    book_collection = BookCollection(books_to_add)
 
-    result = power_function(target=target, power=degree)
+    library = Library(book_collection=book_collection, index_dict=index_dict)
 
-    print(result)
-
-    print(SAMPLE_CONSTANT)
+    simulation = Simulation(library=library)
+    simulation.run_simulation(steps=5)
+    
 
 if __name__ == "__main__":
     main()
